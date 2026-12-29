@@ -9,8 +9,8 @@ export default async function handler(req,res){
  try{
  if(!process.env.BLOB_READ_WRITE_TOKEN)return reply('Hubungkan Vercel Blob Private dan deploy ulang.',503)
  if(req.method==='GET'){
- const blob=await get(file,{access:'private',useCache:false})
- if(!blob)return reply(initial)
+ const blob=await get(file,{access:'private',useCache:false}).catch(err=>{if(err.name==='BlobNotFoundError'||err.constructor?.name==='BlobNotFoundError')return null;throw err})
+ if(!blob||blob.statusCode===404)return reply(initial)
  if(blob.statusCode!==200)throw Error()
  return reply(await new Response(blob.stream).json())
  }
@@ -24,5 +24,5 @@ export default async function handler(req,res){
  if(Buffer.byteLength(body)>3000000)return reply('Ukuran melebihi 3 MB.',413)
  await put(file,body,{access:'private',allowOverwrite:true,addRandomSuffix:false,contentType:'application/json'})
  return reply('Perubahan sudah terbit.')
- }catch{return reply('Periksa koneksi Vercel Blob Private.',503)}
+ }catch(err){console.error('Profile storage',err.constructor?.name);return reply('Gagal mengakses Blob Private. Periksa log fungsi api/profile di Vercel.',503)}
 }
