@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scooter Coffee | Muara Bungo, Jambi</title>
+<meta name="description" content="Lokasi dan Instagram Scooter Coffee di Muara Bungo, Jambi. Buka 08.00–23.45 WIB.">
+<link rel="icon" href="logo.png">
+<style>
+body{margin:0;background:#191918;color:white;text-align:center;font:16px/1.45 system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#0003,#0001,#0005),url(coffee.webp) center 32%/cover;z-index:-1}
+main{width:min(92%,464px);margin:auto;position:relative;padding:6svh 0 36px}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:none;padding:0;width:44px;height:44px;display:grid;place-items:center;font-size:22px}
+svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;justify-content:space-between;align-items:center;position:absolute;top:18px;width:100%}
+header>*{border-radius:32px;background:#14141499;border:1px solid #fff5;backdrop-filter:blur(14px)}
+header a{padding:11px 16px;font-size:14px;font-weight:600}
+main>img{width:96px;border-radius:50%;box-shadow:0 3px 16px #0003}
+h1{margin:10px 0 5px;font-size:25px;letter-spacing:.3px}
+p{margin:0;text-shadow:0 1px 5px #000}
+.social{display:grid;place-items:center;margin:14px auto 28px;width:46px;height:46px}
+.social svg{width:29px}
+section{background:#ffffff94;color:#101010;border:1px solid #fff7;backdrop-filter:blur(18px);border-radius:30px;margin:15px 0;position:relative;font-size:15px;font-weight:550;box-shadow:0 5px 20px #0002}
+section:hover{background:#ffffffbe}
+section a{display:block;border-radius:inherit}
+section button{position:absolute;right:2px;bottom:8px}
+.map{border-radius:40px}
+.map a{padding:15px 43px;line-height:1.35}
+.map button{bottom:calc(50% - 22px)}
+.map svg{position:absolute;left:14px;top:calc(50% - 11px);width:21px}
+.card{padding:13px 13px 0;line-height:60px}
+.card img{display:block;background:white;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:21px}
+:focus-visible{outline:3px solid #ffc96a}
+output{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);border-radius:40px;background:#181818;padding:12px 24px;font-size:14px;white-space:nowrap}
+output:empty{display:none}
+</style>
+<main>
+<header><a href="https://www.instagram.com/scootercoffee_/">Ikuti</a>
+<button aria-label="Bagikan halaman"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg></button></header>
+<img src="logo.png" alt="Logo Scooter Coffee">
+<h1>scooter coffee</h1>
+<p>☕ Scooter coffee vibes<br>Open 08:00–23:45 | Jambi</p>
+<a class="social" aria-label="Instagram @scootercoffee_" href="https://www.instagram.com/scootercoffee_/"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.7"/><circle cx="18" cy="6" r=".5"/></svg></a>
+<section class="map"><a href="https://www.google.com/maps/search/?api=1&amp;query=Scooter+Coffee+Jl.+H.+Hoesin+Saad+Bungo+Barat+Muara+Bungo+Jambi"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Scooter Coffee, Jl. H. Hoesin Saad, Bungo Barat, Kec. Ps. Muara Bungo, Kabupaten Bungo, Jambi</a><button aria-label="Bagikan lokasi">⋮</button></section>
+<section><a class="card" href="https://www.instagram.com/scootercoffee_/"><img src="logo.png" alt="">Instagram</a><button aria-label="Bagikan Instagram">⋮</button></section>
+</main>
+<output></output>
+<script>
+const toast=document.querySelector('output')
+let timer
+for(const button of document.querySelectorAll('button')){
+ button.onclick=async()=>{
+ const url=button.closest('section')?.querySelector('a').href || location.href
+ try{if(navigator.share)return await navigator.share({title:'Scooter Coffee',url})}
+ catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url)
+ toast.textContent='Tautan disalin'
+ clearTimeout(timer)
+ timer=setTimeout(()=>toast.textContent='',2200)}
+ catch{prompt('Salin tautan ini',url)}
+ }
+}
+</script>
+</html>
